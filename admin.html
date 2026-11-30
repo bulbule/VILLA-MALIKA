@@ -710,7 +710,7 @@ function resetForm() {
   $('invDate').value = t; $('dueDate').value = ''; $('checkin').value = t; $('checkout').value = addDays(t, 1);
   $('btype').value = 'Umum'; [1, 2, 3].forEach(n => { $('v' + n).checked = false; });
   $('payMethod').value = 'Transfer'; $('discSpecial').value = 0; $('discDesc').value = ''; $('bundleOn').checked = false;
-  rebuildItems([{ desc: 'Extra Bed', qty: 0, price: 250000, villa: 0 }, { desc: 'Catering', qty: 0, price: 75000, villa: 0 }, { desc: 'Lain-lain', qty: 0, price: 0, villa: 0 }]);
+  rebuildItems([{ desc: 'Extra Bed', qty: 0, price: 0, villa: 0 }, { desc: 'Catering', qty: 0, price: 0, villa: 0 }, { desc: 'Lain-lain', qty: 0, price: 0, villa: 0 }]);
   $('agentNew').value = ''; fillAgentSelect('');
   $('dp').value = 0; $('duration').value = ''; autoDuration(); setBadge();
 }
