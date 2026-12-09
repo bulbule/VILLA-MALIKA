@@ -661,9 +661,12 @@ const waShow = d => d ? '+' + d.replace(/^(62)(\d{3})(\d{4})(\d*)$/, '$1 $2-$3-$
 function waLink(b) {
   const sisa = Math.max(0, b.total - b.dp);
   const tgl = fmtShort(b.checkin) + ' - ' + fmtShort(b.checkout);
-  const msg = 'Halo kak, kami dari Villa Malika. Untuk booking atas nama ' + b.name + ' (' + b.no + ', ' + tgl + ') ' + (b.status === 'LUNAS'
-    ? 'sudah lunas. Terima kasih, kami tunggu kedatangannya.'
-    : 'sisa pembayaran ' + money(sisa) + '. Mohon konfirmasinya ya, terima kasih.');
+  const msg = b.status === 'LUNAS'
+    ? 'Halo kak, kami dari Villa Malika. Untuk booking atas nama ' + b.name + ' (' + b.no + ', ' + tgl + ') sudah lunas. Terima kasih, kami tunggu kedatangannya.'
+    : 'Halo kak, kami dari Villa Malika :)\n' +
+      'Ini adalah pesan pengingat otomatis untuk pelunasan booking Villa Malika atas nama ' + b.name + ' (' + b.no + ', ' + tgl + ') sisa pembayaran ' + money(sisa) + '. ' +
+      'Mohon konfirmasinya untuk pembayaran pelunasannya ya Kak 🙏🏻😊\n' +
+      '-Terima kasih-';
   return 'https://wa.me/' + b.wa + '?text=' + encodeURIComponent(msg);
 }
 function openWa(b) { window.open(waLink(b), '_blank', 'noopener'); }
