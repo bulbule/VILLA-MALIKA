@@ -18,7 +18,7 @@
 .invoice,.sumwrap{color-scheme:light;--bg:#eeeeee;--surface:#fff;--surface2:#f6f7f9;--field:#fff;--line:#dcdfe5;--line2:#c9d0da;--text:#1b2638;--muted:#5f6f86;--head:#14284b;--btn:#14284b;--btn2:#1d3a6b;--blue:#2a6fdb;--soft:#eaf0fa;--soft2:#dde8f8;--sline:#cddcf3;--acc:#1f56b3;--ink:#171717;--ok:#17824f;--bad:#b42329;--negc:#c0262d;--ring:rgba(42,111,219,.28);--dbg:#fdecec;--dbg2:#fbd6d8;--dbd:#f1b9bc;--ph:#8f9bad;--pv:#dfe3ea;--track:#eceff4;--faint:#a3aebf;--topbg:rgba(255,255,255,.97);--ovl:rgba(20,40,75,.45);--ovl2:rgba(238,238,238,.93);--shd:rgba(20,40,75,.06);--wk:#fde4e4;--wkt:#b42329;--t-ok-b:#e0f5ea;--t-ok:#11703f;--t-wn-b:#fff1cc;--t-wn:#8a5a00;--t-vv-b:#fde6e7;--t-vv:#b42329;--t-ag-b:#e3edfd;--t-bt-b:#e9edf3;--t-bt:#526075}
 .gl{stroke:var(--line)}.gl0{stroke:var(--faint)}.ax{fill:var(--muted)}
 .themebar{display:flex;justify-content:center;padding:6px 3% 34px;position:relative}
-.tr-hid{position:absolute;left:3%;bottom:30px;width:64px;height:44px;background:transparent;border:0;border-radius:12px;color:var(--muted);opacity:0;cursor:default;display:flex;align-items:center;justify-content:center;padding:0}.tr-hid:hover,.tr-hid:focus-visible{opacity:.3;cursor:pointer}.tr-hid .i{margin:0}
+.tr-hid{position:absolute;left:3%;bottom:22px;width:150px;height:56px;background:transparent;border:0;border-radius:12px;color:var(--muted);opacity:.22;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:opacity .15s}.tr-hid:hover,.tr-hid:focus-visible{opacity:.9;background:var(--soft)}.tr-hid .i{margin:0;width:22px;height:22px}
 .trr.on{background:var(--btn);color:#fff;border-color:var(--btn)}.trr.on:hover{background:var(--btn2)}
 .theme-sw{display:inline-flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line2);color:var(--muted);border-radius:30px;padding:6px 8px 6px 14px;font:inherit;font-size:13px;font-weight:650;cursor:pointer}
 .theme-sw .tr{width:42px;height:24px;border-radius:14px;background:var(--line2);position:relative;transition:background .15s}
@@ -550,7 +550,7 @@ a,a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!importa
       <div style="overflow:auto"><table class="hist"><thead><tr><th>No</th><th>Nama</th><th>Villa</th><th>Check-in</th><th>Total</th><th>Sisa</th><th>Status</th><th>Tipe</th><th>Komisi</th><th>Aksi</th></tr></thead><tbody id="histBody"></tbody></table></div>
     </div>
   </section>
-<div class="themebar"><button type="button" id="trHidden" class="tr-hid" aria-label="Pantauan web" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg></button><button type="button" class="theme-sw" role="switch" aria-checked="false" aria-label="Mode gelap"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg><span class="tl">Mode gelap</span><span class="tr"></span></button></div>
+<div class="themebar"><button type="button" id="trHidden" class="tr-hid" aria-label="Pantauan web" title="Pantauan web"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg></button><button type="button" class="theme-sw" role="switch" aria-checked="false" aria-label="Mode gelap"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg><span class="tl">Mode gelap</span><span class="tr"></span></button></div>
 </div>
 
 <!-- POPUP DETAIL BOOKING -->
