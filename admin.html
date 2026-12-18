@@ -17,7 +17,9 @@
 :root[data-theme=dark] .logout:hover{background:var(--dbg);border-color:var(--dbd)!important}
 .invoice,.sumwrap{color-scheme:light;--bg:#eeeeee;--surface:#fff;--surface2:#f6f7f9;--field:#fff;--line:#dcdfe5;--line2:#c9d0da;--text:#1b2638;--muted:#5f6f86;--head:#14284b;--btn:#14284b;--btn2:#1d3a6b;--blue:#2a6fdb;--soft:#eaf0fa;--soft2:#dde8f8;--sline:#cddcf3;--acc:#1f56b3;--ink:#171717;--ok:#17824f;--bad:#b42329;--negc:#c0262d;--ring:rgba(42,111,219,.28);--dbg:#fdecec;--dbg2:#fbd6d8;--dbd:#f1b9bc;--ph:#8f9bad;--pv:#dfe3ea;--track:#eceff4;--faint:#a3aebf;--topbg:rgba(255,255,255,.97);--ovl:rgba(20,40,75,.45);--ovl2:rgba(238,238,238,.93);--shd:rgba(20,40,75,.06);--wk:#fde4e4;--wkt:#b42329;--t-ok-b:#e0f5ea;--t-ok:#11703f;--t-wn-b:#fff1cc;--t-wn:#8a5a00;--t-vv-b:#fde6e7;--t-vv:#b42329;--t-ag-b:#e3edfd;--t-bt-b:#e9edf3;--t-bt:#526075}
 .gl{stroke:var(--line)}.gl0{stroke:var(--faint)}.ax{fill:var(--muted)}
-.themebar{display:flex;justify-content:center;padding:6px 3% 34px}
+.themebar{display:flex;justify-content:center;padding:6px 3% 34px;position:relative}
+.tr-hid{position:absolute;left:3%;bottom:30px;width:64px;height:44px;background:transparent;border:0;border-radius:12px;color:var(--muted);opacity:0;cursor:default;display:flex;align-items:center;justify-content:center;padding:0}.tr-hid:hover,.tr-hid:focus-visible{opacity:.3;cursor:pointer}.tr-hid .i{margin:0}
+.trr.on{background:var(--btn);color:#fff;border-color:var(--btn)}.trr.on:hover{background:var(--btn2)}
 .theme-sw{display:inline-flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line2);color:var(--muted);border-radius:30px;padding:6px 8px 6px 14px;font:inherit;font-size:13px;font-weight:650;cursor:pointer}
 .theme-sw .tr{width:42px;height:24px;border-radius:14px;background:var(--line2);position:relative;transition:background .15s}
 .theme-sw .tr:after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .15s}
@@ -136,7 +138,7 @@ a,a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!importa
 .muted{color:var(--muted)}
 
 /* PENGELUARAN */
-#viewExp,#viewRep{display:none}
+#viewExp,#viewRep,#viewTraffic{display:none}
 .expgrid{display:grid;grid-template-columns:minmax(300px,420px) minmax(0,1fr);gap:24px;padding:24px 3%;align-items:start}
 .exp-filters{display:grid;grid-template-columns:minmax(150px,190px) auto minmax(130px,170px) 1fr;gap:10px;margin-bottom:12px;align-items:start}
 .exp-filters .btn{padding:11px 14px}
@@ -242,7 +244,7 @@ a,a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!importa
 }
 @page{size:A4;margin:0}
 @media print{
- body{background:white;color:black}.topbar,#loginScreen,.editor,#viewCal,#detailModal,#komisiModal,#viewExp,#viewRep,#tip{display:none!important}.app{display:block;padding:0}.preview-wrap{padding:0;background:white;border-radius:0;overflow:visible}.invoice{width:210mm;min-height:297mm;max-width:none;margin:0;box-shadow:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}.invoice-header{height:65mm}.paper{margin:-10mm 7mm 6mm;padding:7mm 7mm 8mm;border-width:1mm;border-radius:8mm}.invoice-title{font-size:48pt}.title-sub{margin-bottom:7mm}.meta{font-size:9pt;margin-bottom:7mm}.detail-table{font-size:8pt}.detail-table th{font-size:7.5pt}.detail-table td{padding:2.5mm 2mm}.summary{font-size:9pt;margin-bottom:6mm}.sumrow{padding:2.5mm 3mm}.sumrow.total{font-size:10pt}.bank{padding:3mm}.terms ol{font-size:7.5pt}.terms h3,.bank h3{font-size:9pt}.sign{font-size:8pt}.bca{font-size:22pt}.bank-no{font-size:13pt}.footer-note{font-size:7pt}
+ body{background:white;color:black}.topbar,#loginScreen,.editor,#viewCal,#detailModal,#komisiModal,#viewExp,#viewRep,#viewTraffic,#tip{display:none!important}.app{display:block;padding:0}.preview-wrap{padding:0;background:white;border-radius:0;overflow:visible}.invoice{width:210mm;min-height:297mm;max-width:none;margin:0;box-shadow:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}.invoice-header{height:65mm}.paper{margin:-10mm 7mm 6mm;padding:7mm 7mm 8mm;border-width:1mm;border-radius:8mm}.invoice-title{font-size:48pt}.title-sub{margin-bottom:7mm}.meta{font-size:9pt;margin-bottom:7mm}.detail-table{font-size:8pt}.detail-table th{font-size:7.5pt}.detail-table td{padding:2.5mm 2mm}.summary{font-size:9pt;margin-bottom:6mm}.sumrow{padding:2.5mm 3mm}.sumrow.total{font-size:10pt}.bank{padding:3mm}.terms ol{font-size:7.5pt}.terms h3,.bank h3{font-size:9pt}.sign{font-size:8pt}.bca{font-size:22pt}.bank-no{font-size:13pt}.footer-note{font-size:7pt}
 }
 </style>
 </head>
@@ -508,6 +510,38 @@ a,a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!importa
     </div>
   </section>
 
+  <section id="viewTraffic" style="display:none">
+    <div class="rep">
+      <div class="rep-bar">
+        <h2><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg>Pantauan Web</h2>
+        <div class="field" id="trGroupBox"><label for="trGroup">Kelompokkan</label><select id="trGroup"><option value="day">Harian</option><option value="week">Mingguan</option><option value="month">Bulanan</option></select></div>
+        <button class="btn secondary" id="trRefresh" type="button"><svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg>Muat ulang</button>
+        <button class="btn secondary" id="trBack" type="button"><svg class="i" aria-hidden="true"><use href="#i-chev-l"/></svg>Kembali</button>
+        <button class="btn secondary" id="trLock" type="button"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>Kunci</button>
+      </div>
+      <div class="panel" id="trGate" style="max-width:380px;margin:34px auto;text-align:center">
+        <h3>Masukkan PIN</h3>
+        <p class="psub">Halaman ini khusus pemilik. Masukkan 6 angka PIN pantauan.</p>
+        <form id="trGateForm"><input id="trPin" type="password" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="••••••" style="text-align:center;letter-spacing:8px;font-size:20px"><button class="btn primary" type="submit" style="width:100%;margin-top:12px">Buka</button></form>
+        <p class="hint" id="trMsg" style="color:var(--negc);min-height:18px;margin:10px 0 0"></p>
+      </div>
+      <div id="trBody" style="display:none">
+        <div class="chips" id="trRanges"><button type="button" class="btn secondary sm trr" data-r="today">Hari ini</button><button type="button" class="btn secondary sm trr on" data-r="7">7 hari</button><button type="button" class="btn secondary sm trr" data-r="30">30 hari</button><button type="button" class="btn secondary sm trr" data-r="90">90 hari</button><button type="button" class="btn secondary sm trr" data-r="365">12 bulan</button><button type="button" class="btn secondary sm trr" data-r="custom">Pilih tanggal</button></div>
+        <div id="trCustom" style="display:none;gap:10px;align-items:end;margin-bottom:10px;flex-wrap:wrap"><div class="field" style="margin:0"><label for="trFrom">Dari</label><input type="date" id="trFrom"></div><div class="field" style="margin:0"><label for="trTo">Sampai</label><input type="date" id="trTo"></div><button class="btn primary" id="trApply" type="button">Terapkan</button></div>
+        <p class="hint" id="trPeriod"></p>
+        <div class="cards" id="trCards"></div>
+        <div class="repgrid">
+          <div class="panel full"><h3>Tren Kunjungan</h3><p class="psub" id="trTrendSub"></p><div class="leg"><span><i style="background:#2a78d6"></i>Kunjungan</span><span><i style="background:#1baf7a"></i>Pengunjung unik</span></div><div class="chwrap" id="trTrend"></div></div>
+          <div class="panel"><h3>Asal Pengunjung</h3><p class="psub">Dari mana orang datang ke web: Google, Instagram, TikTok, WhatsApp, atau langsung ketik alamat.</p><div id="trSrc"></div><div class="tblwrap" id="trSrcTbl"></div></div>
+          <div class="panel"><h3>Link Perujuk</h3><p class="psub">Alamat website/aplikasi yang membawa pengunjung ke web ini.</p><div id="trHosts"></div><div id="trCamp"></div></div>
+          <div class="panel"><h3>Lama di Web</h3><p class="psub">Sebaran lama orang membuka web per kunjungan.</p><div id="trDur"></div></div>
+          <div class="panel"><h3>Jam Ramai</h3><p class="psub">Kunjungan menurut jam (WIB).</p><div class="chwrap" id="trHours"></div><h3 style="margin-top:16px">Hari Ramai</h3><div id="trDow"></div></div>
+          <div class="panel"><h3>Perangkat</h3><div id="trDev"></div><h3 style="margin-top:16px">Browser</h3><div id="trBrw"></div><h3 style="margin-top:16px">Sistem</h3><div id="trOs"></div></div>
+          <div class="panel"><h3>Kunjungan Terbaru</h3><p class="psub">12 kunjungan terakhir.</p><div class="tblwrap" id="trRecent"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
   <section id="viewHistory" style="display:none">
     <div class="editor" style="margin:28px 3%">
       <h2>Riwayat Booking</h2>
@@ -516,7 +550,7 @@ a,a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!importa
       <div style="overflow:auto"><table class="hist"><thead><tr><th>No</th><th>Nama</th><th>Villa</th><th>Check-in</th><th>Total</th><th>Sisa</th><th>Status</th><th>Tipe</th><th>Komisi</th><th>Aksi</th></tr></thead><tbody id="histBody"></tbody></table></div>
     </div>
   </section>
-<div class="themebar"><button type="button" class="theme-sw" role="switch" aria-checked="false" aria-label="Mode gelap"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg><span class="tl">Mode gelap</span><span class="tr"></span></button></div>
+<div class="themebar"><button type="button" id="trHidden" class="tr-hid" aria-label="Pantauan web" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg></button><button type="button" class="theme-sw" role="switch" aria-checked="false" aria-label="Mode gelap"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg><span class="tl">Mode gelap</span><span class="tr"></span></button></div>
 </div>
 
 <!-- POPUP DETAIL BOOKING -->
@@ -766,6 +800,7 @@ function doLogout() {
 async function openMainApp() {
   $('loginScreen').style.display = 'none';
   $('mainApp').style.display = 'block';
+  try { localStorage.setItem('vm_admin', '1'); } catch (e) {}   // kunjungan admin tidak dihitung di pantauan web
   initCal(); setPreview(previewOn); resetForm();
   showTab('calendar');
   try { await refreshList(); } catch (e) { if (e.message !== 'unauthorized') alert('Gagal memuat data: ' + e.message); }
@@ -812,6 +847,8 @@ function showTab(t) {
   $('viewApp').style.display = t === 'invoice' || t === 'receipt' ? '' : 'none';
   $('viewExp').style.display = t === 'expense' ? 'block' : 'none';
   $('viewRep').style.display = t === 'report' ? 'block' : 'none';
+  $('viewTraffic').style.display = t === 'traffic' ? 'block' : 'none';
+  if (t === 'traffic') { renderTraffic(); return; }
   if (t === 'expense') { renderExpenses(); return; }
   if (t === 'report') { renderReport(); return; }
   if (t === 'calendar') { renderCalendar(); return; }
@@ -1532,6 +1569,156 @@ try {
   const t = localStorage.getItem('vm_token');
   if (t) { TOKEN = t; openMainApp(); }
 } catch (e) {}
+
+/* ===== PANTAUAN WEB (tombol tersembunyi di bawah kiri) ===== */
+const TR_URL = 'https://mvzruglydsikdpetlqur.supabase.co', TR_KEY = 'sb_publishable_mbKpohIFj_1v0fv-Gp12lA_aj9DDGab';
+let TPIN = '', trRange = '7', trTimer = null;
+const fmtN = n => (Number(n) || 0).toLocaleString('id-ID');
+function fmtDur(s) { s = Math.round(Number(s) || 0); return s < 60 ? s + ' dtk' : Math.floor(s / 60) + ' mnt ' + (s % 60) + ' dtk'; }
+function trEl(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+async function trFetch(pin, from, to, group) {
+  const res = await fetch(TR_URL + '/rest/v1/rpc/vm_stats', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: TR_KEY }, body: JSON.stringify({ p_pin: pin, p_from: from, p_to: to, p_group: group }) });
+  if (!res.ok) throw new Error('Gagal terhubung ke server pantauan.');
+  return res.json();
+}
+function trDates() {
+  const today = toISO(new Date());
+  if (trRange === 'custom') { const a = $('trFrom').value || today, b = $('trTo').value || today; return a <= b ? [a, b] : [b, a]; }
+  const back = { today: 0, '7': 6, '30': 29, '90': 89, '365': 364 }[trRange];
+  return [addDays(today, -back), today];
+}
+function trLbl(t, g) {
+  const d = parseISO(t); if (!d) return t;
+  if (g === 'month') return BULAN[d.getMonth()].slice(0, 3) + ' ' + String(d.getFullYear()).slice(2);
+  return d.getDate() + ' ' + BULAN[d.getMonth()].slice(0, 3);
+}
+function trDelta(cur, prev) {
+  if (!prev) return cur > 0 ? 'baru, belum ada pembanding' : 'belum ada data';
+  const p = Math.round((cur - prev) / prev * 100);
+  return (p >= 0 ? '▲ ' : '▼ ') + Math.abs(p) + '% dibanding periode sebelumnya';
+}
+function trTile(lbl, val, sub) { const t = trEl('div', 'tile'); t.appendChild(trEl('div', 'lbl', lbl)); t.appendChild(trEl('div', 'val', val)); t.appendChild(trEl('div', 'sub', sub)); return t; }
+function trBars(box, items, color, withPct) {
+  box.innerHTML = '';
+  const max = Math.max(1, ...items.map(i => i.n)), tot = items.reduce((a, i) => a + i.n, 0);
+  if (!items.length || !tot) { box.appendChild(trEl('p', 'psub', 'Belum ada data pada periode ini.')); return; }
+  items.forEach(i => {
+    const r = trEl('div', 'hb'), l = trEl('div', 'hb-l', i.name); l.title = i.name;
+    const t = trEl('div', 'hb-t'), f = trEl('div', 'hb-f'); f.style.width = (i.n / max * 100) + '%'; f.style.background = color; t.appendChild(f);
+    r.append(l, t, trEl('div', 'hb-v', fmtN(i.n) + (withPct ? ' (' + Math.round(i.n / tot * 100) + '%)' : '')));
+    box.appendChild(r);
+  });
+}
+function trTrend(box, series, g) {
+  box.innerHTML = '';
+  const W = 900, H = 270, L = 44, R = 12, T = 12, B = 34, n = series.length;
+  const max = Math.max(4, ...series.map(s => Math.max(s.sessions, s.visitors)));
+  const nice = Math.ceil(max / 4) * 4, pw = (W - L - R) / Math.max(1, n), bw = Math.min(40, pw * 0.62);
+  const y = v => T + (H - T - B) * (1 - v / nice);
+  let h = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Grafik kunjungan">';
+  for (let i = 0; i <= 4; i++) { const v = nice / 4 * i; h += '<line class="' + (i ? 'gl' : 'gl0') + '" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '"/><text class="ax" font-size="11" x="' + (L - 6) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + Math.round(v) + '</text>'; }
+  const step = Math.ceil(n / 12); let pts = [];
+  series.forEach((s, i) => {
+    const cx = L + pw * i + pw / 2;
+    h += '<rect x="' + (cx - bw / 2) + '" y="' + y(s.sessions) + '" width="' + bw + '" height="' + (y(0) - y(s.sessions)) + '" rx="3" fill="#2a78d6"><title>' + trLbl(s.t, g) + ': ' + s.sessions + ' kunjungan, ' + s.visitors + ' pengunjung, rata-rata ' + fmtDur(s.avg_sec) + '</title></rect>';
+    pts.push(cx + ',' + y(s.visitors));
+    if (i % step === 0) h += '<text class="ax" font-size="11" x="' + cx + '" y="' + (H - 12) + '" text-anchor="middle">' + trLbl(s.t, g) + '</text>';
+  });
+  h += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#1baf7a" stroke-width="2.5" stroke-linejoin="round"/>';
+  if (n <= 40) series.forEach((s, i) => { h += '<circle cx="' + (L + pw * i + pw / 2) + '" cy="' + y(s.visitors) + '" r="3.2" fill="#1baf7a"/>'; });
+  box.innerHTML = h + '</svg>';
+}
+function trHours(box, hours) {
+  box.innerHTML = '';
+  const W = 720, H = 170, L = 8, B = 24, max = Math.max(1, ...hours.map(x => x.n)), pw = (W - L * 2) / 24;
+  let h = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Kunjungan per jam">';
+  hours.forEach((x, i) => {
+    const bh = (H - B - 14) * x.n / max, cx = L + pw * i;
+    h += '<rect x="' + (cx + 2) + '" y="' + (H - B - bh) + '" width="' + (pw - 4) + '" height="' + Math.max(bh, x.n ? 2 : 0) + '" rx="2" fill="#eb6834"><title>Jam ' + x.h + ':00 — ' + x.n + ' kunjungan</title></rect>';
+    if (i % 3 === 0) h += '<text class="ax" font-size="11" x="' + (cx + pw / 2) + '" y="' + (H - 8) + '" text-anchor="middle">' + x.h + '</text>';
+  });
+  box.innerHTML = h + '</svg>';
+}
+function drawTraffic(d) {
+  const T = d.totals, P = d.prev;
+  $('trPeriod').textContent = 'Periode: ' + fmtShort(d.from) + (d.from === d.to ? '' : ' – ' + fmtShort(d.to)) + '  ·  zona waktu WIB';
+  const cards = $('trCards'); cards.innerHTML = '';
+  const conv = T.sessions ? Math.round(T.wa_sessions / T.sessions * 1000) / 10 : 0;
+  cards.append(
+    trTile('Online sekarang', fmtN(d.online_now), 'aktif dalam 5 menit terakhir'),
+    trTile('Kunjungan', fmtN(T.sessions), trDelta(T.sessions, P.sessions)),
+    trTile('Pengunjung unik', fmtN(T.visitors), fmtN(T.new_visitors) + ' baru · ' + fmtN(Math.max(0, T.visitors - T.new_visitors)) + ' kembali'),
+    trTile('Rata-rata di web', fmtDur(T.avg_sec), 'median ' + fmtDur(T.median_sec)),
+    trTile('Langsung keluar', T.bounce_pct + '%', 'kurang dari 10 dtk tanpa klik WA'),
+    trTile('Klik WhatsApp', fmtN(T.wa_clicks), conv + '% kunjungan klik WA')
+  );
+  trTrend($('trTrend'), d.series, d.group);
+  $('trTrendSub').textContent = { day: 'Per hari', week: 'Per minggu (mulai Senin)', month: 'Per bulan' }[d.group] + '. Batang = kunjungan, garis hijau = pengunjung unik. Arahkan kursor ke batang untuk detail.';
+  trBars($('trSrc'), d.sources.map(s => ({ name: s.name, n: s.n })), '#2a78d6', true);
+  const tb = $('trSrcTbl'); tb.innerHTML = '';
+  if (d.sources.length) {
+    const t = trEl('table', 'tbl'), hd = trEl('tr'); ['Sumber', 'Kunjungan', 'Rata-rata', 'Klik WA'].forEach(x => hd.appendChild(trEl('th', '', x))); t.appendChild(hd);
+    d.sources.forEach(s => { const r = trEl('tr'); [s.name, fmtN(s.n), fmtDur(s.avg_sec), fmtN(s.wa)].forEach(x => r.appendChild(trEl('td', '', x))); t.appendChild(r); });
+    tb.appendChild(t);
+  }
+  trBars($('trHosts'), d.ref_hosts.map(s => ({ name: s.name, n: s.n })), '#7b61c9', false);
+  const cp = $('trCamp'); cp.innerHTML = '';
+  if (d.campaigns.length) { cp.appendChild(trEl('p', 'psub', 'Link berkode kampanye (UTM):')); const b = trEl('div'); cp.appendChild(b); trBars(b, d.campaigns.map(s => ({ name: s.name, n: s.n })), '#c9992a', false); }
+  trBars($('trDur'), d.duration_buckets, '#1baf7a', true);
+  trHours($('trHours'), d.by_hour);
+  const HR = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+  trBars($('trDow'), d.by_dow.map(x => ({ name: HR[x.d], n: x.n })), '#eb6834', false);
+  trBars($('trDev'), d.devices, '#2a78d6', true);
+  trBars($('trBrw'), d.browsers, '#7b61c9', true);
+  trBars($('trOs'), d.os, '#1baf7a', true);
+  const rc = $('trRecent'); rc.innerHTML = '';
+  const t = trEl('table', 'tbl'), hd = trEl('tr'); ['Waktu', 'Asal', 'Link perujuk', 'Perangkat', 'Durasi', 'Klik WA'].forEach(x => hd.appendChild(trEl('th', '', x))); t.appendChild(hd);
+  d.recent.forEach(r => {
+    const tr = trEl('tr'), w = new Date(r.at).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    [w, r.src, r.host || '-', (r.device || '?') + ' · ' + (r.browser || '?'), fmtDur(r.sec), r.wa ? 'Ya' : '-'].forEach(x => tr.appendChild(trEl('td', '', x)));
+    t.appendChild(tr);
+  });
+  rc.appendChild(t);
+}
+async function loadTraffic(pin, quiet) {
+  const [a, b] = trDates(), g = $('trGroup').value;
+  if (!quiet) setLoading(true, 'Memuat pantauan...');
+  try {
+    const d = await trFetch(pin, a, b, g);
+    if (d.error === 'pin') { $('trMsg').textContent = 'PIN salah.'; return false; }
+    if (d.error === 'locked') { $('trMsg').textContent = 'Terlalu banyak percobaan salah. Coba lagi 15 menit lagi.'; return false; }
+    TPIN = pin; $('trMsg').textContent = '';
+    $('trGate').style.display = 'none'; $('trBody').style.display = 'block';
+    drawTraffic(d); return true;
+  } catch (e) { if (!quiet) alert(e.message); return false; }
+  finally { if (!quiet) setLoading(false); }
+}
+function renderTraffic() {
+  const on = !!TPIN;
+  $('trGate').style.display = on ? 'none' : 'block'; $('trBody').style.display = on ? 'block' : 'none';
+  if (on) loadTraffic(TPIN); else setTimeout(() => $('trPin').focus(), 50);
+  clearInterval(trTimer);
+  trTimer = setInterval(() => { if (curTab === 'traffic' && TPIN && !document.hidden) loadTraffic(TPIN, true); }, 60000);
+}
+function setTrRange(r) {
+  trRange = r;
+  document.querySelectorAll('.trr').forEach(b => b.classList.toggle('on', b.dataset.r === r));
+  $('trCustom').style.display = r === 'custom' ? 'flex' : 'none';
+  if (r !== 'custom') { $('trGroup').value = { today: 'day', '7': 'day', '30': 'day', '90': 'week', '365': 'month' }[r]; if (TPIN) loadTraffic(TPIN); }
+}
+document.querySelectorAll('.trr').forEach(b => b.addEventListener('click', () => setTrRange(b.dataset.r)));
+$('trGroup').addEventListener('change', () => { if (TPIN) loadTraffic(TPIN); });
+$('trApply').addEventListener('click', () => { if (TPIN) loadTraffic(TPIN); });
+$('trRefresh').addEventListener('click', () => { if (TPIN) loadTraffic(TPIN); });
+$('trBack').addEventListener('click', () => showTab('calendar'));
+$('trLock').addEventListener('click', () => { TPIN = ''; showTab('calendar'); });
+$('trGateForm').addEventListener('submit', async e => {
+  e.preventDefault(); const p = $('trPin').value.trim();
+  if (!/^\d{6}$/.test(p)) { $('trMsg').textContent = 'PIN terdiri dari 6 angka.'; return; }
+  const ok = await loadTraffic(p); $('trPin').value = '';
+  if (!ok && !$('trMsg').textContent) $('trMsg').textContent = 'Gagal memuat.';
+});
+$('trHidden').addEventListener('click', () => showTab('traffic'));
 </script>
 </body>
 </html>

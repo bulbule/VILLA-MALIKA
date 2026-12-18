@@ -700,6 +700,40 @@
     </a>
   </div>
 
+  <!-- Pelacak kunjungan (anonim, tanpa cookie) — data dibaca lewat dashboard admin -->
+  <script>
+  (function () {
+    var U = 'https://mvzruglydsikdpetlqur.supabase.co', K = 'sb_publishable_mbKpohIFj_1v0fv-Gp12lA_aj9DDGab';
+    try { if (localStorage.getItem('vm_admin') === '1' || /^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname) || navigator.webdriver) return; } catch (e) {}
+    function rid() { var a = new Uint8Array(12); (window.crypto || window.msCrypto).getRandomValues(a); return Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); }
+    var vid, sid;
+    try { vid = localStorage.getItem('vm_vid'); if (!vid) { vid = rid(); localStorage.setItem('vm_vid', vid); } } catch (e) { vid = rid(); }
+    try { sid = sessionStorage.getItem('vm_sid'); if (!sid) { sid = rid(); sessionStorage.setItem('vm_sid', sid); } } catch (e) { sid = rid(); }
+    function rpc(name, body) {
+      try { fetch(U + '/rest/v1/rpc/' + name, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', apikey: K }, body: JSON.stringify(body) }).catch(function () {}); } catch (e) {}
+    }
+    var ua = navigator.userAgent || '', q = new URLSearchParams(location.search), refHost = '';
+    try { refHost = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : ''; } catch (e) {}
+    if (refHost === location.hostname.replace(/^www\./, '') || /villamalika123\.com$/.test(refHost)) refHost = '';
+    var device = /iPad|Tablet/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua)) ? 'Tablet' : /Mobi|Android|iPhone/i.test(ua) ? 'Mobile' : 'Desktop';
+    var browser = /Instagram/i.test(ua) ? 'Instagram App' : /FBAN|FBAV/i.test(ua) ? 'Facebook App' : /TikTok|musical_ly/i.test(ua) ? 'TikTok App' : /Edg\//.test(ua) ? 'Edge' : /OPR\/|Opera/.test(ua) ? 'Opera' : /SamsungBrowser/.test(ua) ? 'Samsung' : /Firefox|FxiOS/.test(ua) ? 'Firefox' : /Chrome|CriOS/.test(ua) ? 'Chrome' : /Safari/.test(ua) ? 'Safari' : 'Lainnya';
+    var os = /Android/i.test(ua) ? 'Android' : /iPhone|iPad|iPod/i.test(ua) ? 'iOS' : /Windows/i.test(ua) ? 'Windows' : /Mac OS/i.test(ua) ? 'macOS' : /Linux/i.test(ua) ? 'Linux' : 'Lainnya';
+    rpc('vm_hit', { p_sid: sid, p_vid: vid, p_path: location.pathname, p_ref_host: refHost,
+      p_utm_source: q.get('utm_source') || q.get('src') || '', p_utm_medium: q.get('utm_medium') || '', p_utm_campaign: q.get('utm_campaign') || '',
+      p_device: device, p_browser: browser, p_os: os, p_screen: screen.width + 'x' + screen.height, p_lang: navigator.language || '' });
+    var secs = 0, sent = -1;
+    function ping() { if (secs !== sent) { sent = secs; rpc('vm_ping', { p_sid: sid, p_secs: secs }); } }
+    setInterval(function () { if (!document.hidden) secs++; }, 1000);
+    setInterval(ping, 15000);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) ping(); });
+    window.addEventListener('pagehide', ping);
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a') : null;
+      if (a && /wa\.me|whatsapp/i.test(a.href || '')) rpc('vm_event', { p_sid: sid, p_name: 'wa' });
+    }, true);
+  })();
+  </script>
+
   <!-- Chatbot Mimin (butuh: mimin-chat.js, "admin a.png", "admin b.png" di folder yang sama) -->
   <script src="mimin-chat.js" defer></script>
 
