@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://villamalika123.com/sitemap.xml
